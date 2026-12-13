@@ -2,28 +2,22 @@ class Solution {
   public:
     void rearrange(vector<int> &arr) {
         // code here
-        int n=arr.size();
-        vector<int>pos,neg;
+        vector<int>vec,vecna,vex;
         for(int i=0;i<arr.size();i++){
             if(arr[i]<0){
-                neg.push_back(arr[i]);
+                vec.push_back(arr[i]);
             }
             else{
-                pos.push_back(arr[i]);
+                vecna.push_back(arr[i]);
             }
         }
-        arr.erase(arr.begin(),arr.end());
-        int p=0,ne=0;
-        while (p < pos.size() && ne < neg.size()) {
-                arr.push_back(pos[p++]);
-                arr.push_back(neg[ne++]);
-        }
-        while (p < pos.size()) {
-            arr.push_back(pos[p++]);
-        }
-        while (ne < neg.size()) {
-            arr.push_back(neg[ne++]);
-        }
-        
+       int j=0, k=0;
+       while(j < vecna.size() && k < vec.size()){
+           vex.push_back(vecna[j++]);
+           vex.push_back(vec[k++]);
+       }
+       while(j < vecna.size()) vex.push_back(vecna[j++]);
+       while(k < vec.size()) vex.push_back(vec[k++]);
+       arr = vex;
     }
 };
